@@ -1,0 +1,55 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wearly AI</title>
+<style>
+body{margin:0;background:#f7f3ef;color:#292323;font-family:Arial;text-align:center}
+header{background:#242023;color:white;padding:30px}
+header h1{letter-spacing:4px;font-size:32px}
+main{max-width:450px;margin:35px auto;padding:20px}
+p{color:#777}
+.card{background:white;padding:25px;margin:20px 0;border:1px solid #ddd;border-radius:15px}
+input{width:100%;margin-top:15px}
+button{background:#292323;color:white;border:0;border-radius:10px;padding:16px;width:100%;font-size:16px}
+img,video{max-width:100%;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>WEARLY AI</h1>
+<p>YOUR STYLE. YOUR OUTFIT. YOUR AI.</p>
+</header>
+<main>
+<h2>Transform Your Look</h2>
+<p>Upload your video and outfit reference.</p>
+<div class="card">
+<h3>Upload Your Video</h3>
+<input type="file" id="video" accept="video/*">
+<video id="vp" controls hidden></video>
+</div>
+<div class="card">
+<h3>Upload Outfit Reference</h3>
+<input type="file" id="photo" accept="image/*">
+<img id="ip" hidden>
+</div>
+<button onclick="generate()">Generate Outfit</button>
+<p id="msg"></p>
+</main>
+<script>
+video.onchange=()=>{
+vp.src=URL.createObjectURL(video.files[0]);vp.hidden=false;
+};
+photo.onchange=()=>{
+ip.src=URL.createObjectURL(photo.files[0]);ip.hidden=false;
+};
+function generate(){
+msg.textContent="Your uploads are ready! AI processing will be added soon.";
+}
+</script>
+</body>
+</html>
+
